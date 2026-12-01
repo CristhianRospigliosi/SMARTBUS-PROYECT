@@ -1,0 +1,301 @@
+.rdf-admin-page {
+  width: 92%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding-bottom: 4rem;
+}
+
+.rdf-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.rdf-admin-header h1 {
+  font-size: 2.2rem;
+  color: #111827;
+  margin-bottom: 0.3rem;
+}
+
+.rdf-admin-header p {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.rdf-user-box {
+  min-width: 230px;
+  background: #f3f4f6;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid #e5e7eb;
+}
+
+.rdf-user-box span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.rdf-user-box strong {
+  color: #111827;
+}
+
+.rdf-user-box small {
+  color: #6b7280;
+  word-break: break-word;
+}
+
+.rdf-message {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  padding: 1rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+
+.empresa-admin-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+}
+
+.empresa-admin-title,
+.ruta-admin-header,
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empresa-admin-title {
+  margin-bottom: 1.2rem;
+}
+
+.empresa-admin-title h2 {
+  color: #111827;
+  font-size: 1.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.empresa-admin-title p,
+.ruta-admin-header p {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.empresa-info-grid,
+.ruta-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.empresa-info-grid div,
+.ruta-info-grid div {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 1rem;
+  border: 1px solid #eef2f7;
+}
+
+.empresa-info-grid span,
+.ruta-info-grid span {
+  display: block;
+  color: #6b7280;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+}
+
+.empresa-info-grid strong,
+.ruta-info-grid strong {
+  color: #111827;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+.rutas-admin-section {
+  margin-top: 2.2rem;
+}
+
+.section-title-row {
+  margin-bottom: 1rem;
+}
+
+.section-title-row h3 {
+  color: #111827;
+  font-size: 1.25rem;
+}
+
+.section-title-row span {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.rutas-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ruta-admin-card {
+  background: #f8fafc;
+  border-radius: 18px;
+  padding: 1.2rem;
+  border: 1px solid #e5e7eb;
+}
+
+.ruta-admin-header {
+  margin-bottom: 1rem;
+}
+
+.ruta-admin-header h4 {
+  color: #111827;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.admin-btn {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.admin-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.admin-btn.small {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.admin-btn.save {
+  background: #16a34a;
+}
+
+.admin-btn.save:hover {
+  background: #15803d;
+}
+
+.admin-btn.cancel {
+  background: #6b7280;
+}
+
+.admin-btn.cancel:hover {
+  background: #4b5563;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  background: #f9fafb;
+  border-radius: 18px;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+}
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #374151;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.admin-form input {
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  background: white;
+}
+
+.admin-form input:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #2563eb;
+}
+
+.admin-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.3rem;
+}
+
+.empty-routes {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  border-radius: 14px;
+  color: #6b7280;
+}
+
+.ruta-image-url {
+  grid-column: span 2;
+}
+
+@media (max-width: 720px) {
+  .rdf-admin-header,
+  .empresa-admin-title,
+  .ruta-admin-header,
+  .section-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rdf-user-box {
+    width: 100%;
+  }
+
+  .admin-btn {
+    width: 100%;
+  }
+
+  .ruta-image-url {
+    grid-column: auto;
+  }
+}
+
+.ruta-admin-buttons {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.admin-btn.secondary {
+  background: #0f766e;
+}
+
+.admin-btn.secondary:hover {
+  background: #115e59;
+}
+.admin-btn.viaje-btn {
+  background: #7c3aed;
+}
+
+.admin-btn.viaje-btn:hover {
+  background: #6d28d9;
+}

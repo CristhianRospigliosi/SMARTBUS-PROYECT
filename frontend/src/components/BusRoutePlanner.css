@@ -1,0 +1,27 @@
+/* Reutiliza la portada, el formulario y las burbujas del AboutUs.css original. */
+.hero.sbp-original-hero { min-height: 100vh; height: auto; overflow: visible; padding-top: 90px; padding-bottom: 40px; position: relative; z-index: 2; }
+.route-search-box.sbp-original-search { overflow: visible; position: relative; z-index: 4; }
+.sbp-original-search .route-input-group { min-width: 0; position: relative; }
+.sbp-original-search .route-input-group:focus-within { z-index: 5; }
+.sbp-original-search .route-search-btn { border-radius: 0 999px 999px 0; }
+.sbp-original-search .route-search-btn:disabled { opacity: .65; cursor: wait; }
+.sbp-bubbles { width: min(850px, 90%); margin: 1.3rem auto 0; padding: 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 18px; background: rgba(23,29,43,.72); backdrop-filter: blur(8px); box-sizing: border-box; }
+.sbp-bubbles h3 { margin: 0 0 .8rem; color: white; font-size: 1rem; }
+.sbp-bubble-list { justify-content: center; margin: 0 0 .8rem; }
+.sbp-bubble-list .route-option-btn { line-height: 1.25; font-size: .9rem; max-width: 100%; overflow-wrap: anywhere; }
+.sbp-bubble-list .route-option-btn span { display: block; font-size: .7rem; font-weight: 500; margin-top: .2rem; }
+.sbp-bubble-list .route-option-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.sbp-view-route { color: white; font-size: .85rem; text-decoration: underline; }
+.sbp-detail { scroll-margin-top: 75px; text-align: left; }
+.sbp-leg { border-left: 5px solid; padding: 10px 12px; background: #fff; margin: 9px 0; border-radius: 6px; font-size: 14px; line-height: 1.6; color: #374151; }
+.sbp-map { height: 390px; width: 100%; border-radius: 10px; z-index: 0; }
+.sbp-map-wrap { margin: 12px 0; }
+.sbp-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #374151; margin-top: 7px; }
+.sbp-legend span { display: flex; gap: 6px; align-items: center; }
+.sbp-legend i { width: 20px; height: 4px; display: inline-block; }
+.sbp-legend .sbp-dashed { border-top: 3px dashed #64748b; height: 0; }
+.sbp-detail small { color: #586873; line-height: 1.5; }
+@media (max-width: 768px) {
+    .sbp-original-search .route-search-btn { border-radius: 0 0 22px 22px; }
+    .sbp-map { height: 300px; }
+}

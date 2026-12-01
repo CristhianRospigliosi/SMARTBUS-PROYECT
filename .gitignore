@@ -1,0 +1,47 @@
+# =========================
+# Node / React
+# =========================
+node_modules/
+build/
+dist/
+
+# =========================
+# Variables de entorno
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Java / Maven
+# =========================
+backend/smt/target/
+*.class
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+*.iml
+
+# =========================
+# Sistema operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Archivos temporales
+# =========================
+*.tmp
+*.temp
+# Archivos temporales de sesiones SQL
+*.session.sql
+
+.vscode/

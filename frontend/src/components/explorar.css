@@ -1,0 +1,396 @@
+/* ============================= */
+/* PÁGINA EMPRESAS - SMARTBUS */
+/* ============================= */
+
+.explorar-container,
+.explorar-container * {
+  box-sizing: border-box;
+}
+
+.explorar-container {
+  min-height: 100vh;
+  width: 100%;
+  background: #f3f6f8;
+  color: #1f2933;
+  font-family: "Calibri", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================= */
+/* HERO - CABEZAL */
+/* ============================= */
+/* ============================= */
+/* HERO - ENCABEZADO CON IMAGEN */
+/* ============================= */
+
+.explorar-hero {
+  width: 100vw;
+  min-height: 600px;
+
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  padding: 5rem 13% 4rem;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* Capa oscura encima de la imagen */
+.explorar-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.68),
+    rgba(0, 0, 0, 0.38),
+    rgba(0, 0, 0, 0.55)
+  );
+  z-index: 1;
+}
+
+/* Texto encima del overlay */
+.explorar-hero h1,
+.explorar-hero p {
+  position: relative;
+  z-index: 2;
+}
+
+.explorar-hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin: 0 0 1rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -1px;
+  margin-left: 20px;
+}
+
+.explorar-hero p {
+  font-size: clamp(1.7rem, 3.6vw, 3.1rem);
+  max-width: 720px;
+  margin: 0;
+  line-height: 1.45;
+  font-weight: 400;
+  margin-left: 150px;
+  margin-bottom: 120px;
+}
+/* ============================= */
+/* SECCIÓN PRINCIPAL */
+/* ============================= */
+
+.categoria {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 5%;
+
+  /* Mejor que flex para que ambos lados tengan proporción igual */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 2rem;
+}
+
+/* ============================= */
+/* BLOQUE IZQUIERDO */
+/* ============================= */
+
+.categoria .texto {
+  min-width: 0;
+  min-height: 390px;
+}
+
+.categoria .texto.empresa-info-flip {
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.empresa-info-inner {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  height: 100%;
+  transition: transform 0.75s ease;
+  transform-style: preserve-3d;
+}
+
+.empresa-info-flip.is-flipped .empresa-info-inner {
+  transform: rotateY(180deg);
+}
+
+.empresa-info-front,
+.empresa-info-back {
+  position: absolute;
+  inset: 0;
+  padding: 2.5rem;
+  border-radius: 28px;
+  backface-visibility: hidden;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  overflow-y: auto;
+}
+
+.empresa-info-front {
+  background: white;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.empresa-etiqueta {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(13, 137, 123, 0.12);
+  color: #0d897b;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.empresa-info-front h2,
+.empresa-info-back h2 {
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.12;
+  margin: 0 0 1rem;
+  font-weight: 800;
+}
+
+.empresa-info-front p {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: #475569;
+  margin: 0 0 1.5rem;
+  max-width: 620px;
+}
+
+.empresa-info-front small,
+.empresa-info-back small {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.empresa-datos {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.empresa-info-back {
+  background: linear-gradient(
+    135deg,
+    rgba(12, 24, 38, 0.96),
+    rgba(20, 38, 58, 0.94)
+  );
+  color: #ffffff;
+  transform: rotateY(180deg);
+}
+
+.empresa-info-back .empresa-etiqueta {
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(12, 24, 38, 0.93);
+}
+
+.empresa-info-back h2 {
+  color: #ffffff;
+}
+
+.empresa-datos p {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: rgba(12, 24, 38, 0.93);
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.empresa-datos strong {
+  color: #000000;
+  font-weight: 800;
+}
+
+.empresa-info-back small {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.empresa-datos strong {
+  font-weight: 800;
+}
+
+/* ============================= */
+/* IMAGEN DERECHA */
+/* ============================= */
+
+.collage {
+  min-width: 0;
+  min-height: 390px;
+}
+
+/* Por si .img1 tenía estilos antiguos */
+.collage .collage-item,
+.collage .collage-item.img1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.16);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.collage-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.22);
+}
+
+.collage-item img {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.collage-item:hover img {
+  transform: scale(1.06);
+}
+
+.collage-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0.25),
+    transparent
+  );
+  color: white;
+}
+
+.collage-overlay h4 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+/* Aquí ya se ponen uno encima del otro */
+@media (max-width: 950px) {
+  .categoria {
+    grid-template-columns: 1fr;
+    margin: 3rem auto;
+    gap: 2rem;
+  }
+
+  .categoria .texto,
+  .empresa-info-inner,
+  .collage,
+  .collage .collage-item,
+  .collage .collage-item.img1,
+  .collage-item img {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explorar-hero {
+    min-height: 360px;
+    padding: 4rem 7% 3rem;
+  }
+
+  .explorar-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .explorar-hero p {
+    font-size: 1.7rem;
+    line-height: 1.4;
+  }
+
+  .categoria {
+    padding: 0 1rem;
+    margin: 2.5rem auto;
+  }
+
+  .categoria .texto,
+  .empresa-info-inner,
+  .collage,
+  .collage .collage-item,
+  .collage .collage-item.img1,
+  .collage-item img {
+    min-height: 330px;
+  }
+
+  .empresa-info-front,
+  .empresa-info-back {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  .empresa-info-front h2,
+  .empresa-info-back h2 {
+    font-size: 1.7rem;
+  }
+
+  .empresa-info-front p {
+    font-size: 1rem;
+  }
+
+  .collage .collage-item,
+  .collage .collage-item.img1 {
+    border-radius: 22px;
+  }
+
+  .collage-overlay {
+    padding: 1.5rem;
+  }
+
+  .collage-overlay h4 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 700px) {
+  .explorar-hero {
+    min-height: 360px;
+    max-height: 460px;
+    padding: 4rem 7% 3rem;
+    background-position: center;
+  }
+
+  .explorar-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .explorar-hero p {
+    font-size: 1.7rem;
+    line-height: 1.4;
+  }
+}

@@ -1,0 +1,60 @@
+.viaje-editor {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+}
+
+.viaje-editor-header h4 {
+  margin: 0;
+  color: #111827;
+}
+
+.viaje-editor-header p {
+  margin: 0.25rem 0 0;
+  color: #6b7280;
+}
+
+.viaje-message {
+  margin: 0.9rem 0;
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.viaje-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.viaje-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #374151;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.viaje-form-grid input {
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.viaje-preview {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+.viaje-preview p {
+  margin: 0.4rem 0 0;
+}

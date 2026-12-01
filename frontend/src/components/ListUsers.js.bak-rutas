@@ -1,0 +1,278 @@
+import { Link } from 'react-router-dom';
+import { FaBus, FaMapMarkerAlt, FaCalendarAlt, FaShieldAlt } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import arequipa from './imagenes_f/principal.png';
+import FormularioBusqueda from './FormularioBusqueda';
+import { Explorer } from './explorer';
+import ReseñasSection from "./ReseñasSection";
+import './AboutUs.css';
+import RutaMapa from "./RutaMapa";
+import GooglePlaceInput from "./GooglePlaceInput";
+
+export default function ListUser({  user, atraccion, setAtraccion, setProvincia }) {
+    const [paraderos, setParaderos] = useState([]);
+    const [inicioTexto, setInicioTexto] = useState("");
+    const [finTexto, setFinTexto] = useState("");
+    const [rutasEncontradas, setRutasEncontradas] = useState([]);
+    const [rutaSeleccionadaIndex, setRutaSeleccionadaIndex] = useState(0);
+    const [buscandoRuta, setBuscandoRuta] = useState(false);
+    const [inicioGoogle, setInicioGoogle] = useState(null);
+    const [finGoogle, setFinGoogle] = useState(null);
+    const rutaSeleccionada = rutasEncontradas[rutaSeleccionadaIndex] || null;
+    const obtenerImagenRuta = (ruta) => {
+        if (!ruta?.imagen_url) return null;
+
+        if (
+            ruta.imagen_url.startsWith("http") ||
+            ruta.imagen_url.startsWith("/")
+        ) {
+            return ruta.imagen_url;
+        }
+
+        return `${process.env.PUBLIC_URL}/${ruta.imagen_url}`;
+    };
+    useEffect(() => {
+        const fetchParaderos = async () => {
+            try {
+                const res = await axios.get("http://localhost:80/api_2/paraderos");
+
+                if (res.data.status === 1) {
+                    setParaderos(res.data.paraderos);
+                } else {
+                    setParaderos([]);
+                }
+
+            } catch (error) {
+                console.error("Error cargando paraderos:", error);
+                setParaderos([]);
+            }
+        };
+
+        fetchParaderos();
+    }, []);
+    useEffect(() => {
+        setAtraccion({ atraccion_id: 107 });
+    }, [setAtraccion]);
+
+    const handleBuscarRuta = async (e) => {
+        e.preventDefault();
+
+        if (!inicioGoogle || !finGoogle) {
+            alert("Selecciona el inicio y destino desde las sugerencias de búsqueda.");
+            return;
+        }
+
+        try {
+            setBuscandoRuta(true);
+
+            const res = await axios.post("http://localhost:80/api_2/recomendar-ruta", {
+                inicioLat: inicioGoogle.latitud,
+                inicioLng: inicioGoogle.longitud,
+                finLat: finGoogle.latitud,
+                finLng: finGoogle.longitud
+            });
+
+            console.log("Respuesta recomendación:", res.data);
+
+            if (res.data.status === 1) {
+                let rutas = [];
+
+                if (Array.isArray(res.data.rutas)) {
+                    rutas = res.data.rutas;
+                }
+
+                else if (res.data.ruta) {
+                    rutas = [res.data.ruta];
+                }
+
+                if (rutas.length > 0) {
+                    setRutasEncontradas(rutas);
+                    setRutaSeleccionadaIndex(0);
+                } else {
+                    setRutasEncontradas([]);
+                    alert("No se encontraron rutas recomendadas.");
+                }
+            } else {
+                setRutasEncontradas([]);
+                alert(res.data.message || "No se encontró una ruta recomendada.");
+            }
+
+        } catch (error) {
+            console.error("Error buscando recomendación:", error);
+            alert("Error al buscar la ruta recomendada.");
+        } finally {
+            setBuscandoRuta(false);
+        }
+    };
+
+    return (
+        <main>
+            <>
+                <section className="hero">
+                    <h1>Conectamos destinos, acercamos personas</h1>
+                    <p>
+                        Consulta rutas disponibles y encuentra la mejor opción para llegar a tu destino.
+                    </p>
+
+                    <form className="route-search-box" onSubmit={handleBuscarRuta}>
+                        <GooglePlaceInput
+                            label="Inicio"
+                            value={inicioTexto}
+                            setValue={setInicioTexto}
+                            onSelect={setInicioGoogle}
+                        />
+
+                        <GooglePlaceInput
+                            label="Destino"
+                            value={finTexto}
+                            setValue={setFinTexto}
+                            onSelect={setFinGoogle}
+                        />
+
+                        <datalist id="lista-paraderos">
+                            {paraderos.map((paradero) => (
+                                <option
+                                    key={paradero.id_paradero}
+                                    value={paradero.nombre}
+                                />
+                            ))}
+                        </datalist>
+
+                        <button type="submit" className="route-search-btn">
+                            {buscandoRuta ? "Buscando..." : "Buscar"}
+                        </button>
+                    </form>
+
+                    
+                </section>
+                <RutaMapa ruta={rutaSeleccionada} />
+
+{rutasEncontradas.length > 0 && (
+                    <div className="route-options">
+                        <h3>Rutas recomendadas</h3>
+
+                        <div className="route-buttons">
+                            {rutasEncontradas.map((ruta, index) => (
+                                <button
+                                    key={ruta.id_ruta || index}
+                                    type="button"
+                                    className={
+                                        rutaSeleccionadaIndex === index
+                                            ? "route-option-btn active"
+                                            : "route-option-btn"
+                                    }
+                                    onClick={() => setRutaSeleccionadaIndex(index)}
+                                >
+                                    {ruta.nombre_ruta || `Ruta ${index + 1}`}
+                                </button>
+                            ))}
+                        </div>
+
+                    </div>
+                )}
+
+  {rutaSeleccionada?.espera_bus && (
+    <section className="bus-wait-card">
+        {obtenerImagenRuta(rutaSeleccionada) && (
+            <img
+                className="bus-wait-route-img"
+                src={obtenerImagenRuta(rutaSeleccionada)}
+                alt={rutaSeleccionada.nombre_ruta}
+            />
+        )}
+
+        <div className="bus-wait-content">
+            <h3>Próximo bus</h3>
+
+            {rutaSeleccionada.espera_bus.disponible ? (
+                <>
+                    <p>
+                        El siguiente bus pasará aproximadamente a las{" "}
+                        <strong>{rutaSeleccionada.espera_bus.siguiente_bus}</strong>.
+                    </p>
+
+                    <div className="bus-wait-grid">
+                        <div>
+                            <span>Espera aproximada</span>
+                            <strong>{rutaSeleccionada.espera_bus.espera_min} min</strong>
+                        </div>
+
+                        <div>
+                            <span>Buses activos</span>
+                            <strong>{rutaSeleccionada.espera_bus.buses_activos}</strong>
+                        </div>
+
+                        <div>
+                            <span>Frecuencia</span>
+                            <strong>
+                                Cada {rutaSeleccionada.espera_bus.frecuencia_min} min
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Pasaje</span>
+                            <strong>
+                                S/{" "}
+                                {Number(rutaSeleccionada.espera_bus.pasaje || 1.3).toFixed(2)}
+                            </strong>
+                        </div>
+                    </div>
+                </>
+            ) : (
+                <p>
+                    {rutaSeleccionada.espera_bus.mensaje ||
+                        "No hay buses disponibles en este momento."}
+                </p>
+            )}
+        </div>
+    </section>
+)}
+                
+                <section className="features-bar">
+                    <div className="feature-item">
+                        <div className="feature-icon">
+                            <FaBus />
+                        </div>
+                        <div>
+                            <h3>Rutas confiables</h3>
+                            <p>Información actualizada para tu viaje.</p>
+                        </div>
+                    </div>
+
+                    <div className="feature-item">
+                        <div className="feature-icon">
+                            <FaMapMarkerAlt />
+                        </div>
+                        <div>
+                            <h3>Destinos increíbles</h3>
+                            <p>Conoce lo mejor de Arequipa y más.</p>
+                        </div>
+                    </div>
+
+                    <div className="feature-item">
+                        <div className="feature-icon">
+                            <FaCalendarAlt />
+                        </div>
+                        <div>
+                            <h3>Planifica fácil</h3>
+                            <p>Encuentra horarios y opciones rápidamente.</p>
+                        </div>
+                    </div>
+
+                    <div className="feature-item">
+                        <div className="feature-icon">
+                            <FaShieldAlt />
+                        </div>
+                        <div>
+                            <h3>Viaja seguro</h3>
+                            <p>Tu seguridad es nuestra prioridad.</p>
+                        </div>
+                    </div>
+                </section>
+                
+            </>
+        </main>
+        
+    )
+}

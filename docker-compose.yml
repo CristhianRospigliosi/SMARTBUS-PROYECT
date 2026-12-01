@@ -1,0 +1,115 @@
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: transporte
+      MARIADB_ROOT_PASSWORD: root
+    ports:
+      - "127.0.0.1:3309:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  postgres_isam:
+    image: smartbus-postgres-isam:local
+    build:
+      context: ./isam
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_USER: smartbus
+      POSTGRES_PASSWORD: clave_prueba_123
+      POSTGRES_DB: geodatos
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_isam_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartbus -d geodatos"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+
+
+  # Nodos exclusivamente académicos; no usan el volumen de geodatos.
+  lab_a: &lab_node
+    image: smartbus-postgres-isam:local
+    build:
+      context: ./isam
+    environment:
+      POSTGRES_USER: smartbus
+      POSTGRES_PASSWORD: ${LAB_PASSWORD:-lab_local_123}
+      POSTGRES_DB: smartbus_lab
+    volumes:
+      - lab_a_data:/var/lib/postgresql
+      - ./laboratorio/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartbus -d smartbus_lab"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  lab_b:
+    <<: *lab_node
+    volumes:
+      - lab_b_data:/var/lib/postgresql
+      - ./laboratorio/init:/docker-entrypoint-initdb.d:ro
+  lab_c:
+    <<: *lab_node
+    volumes:
+      - lab_c_data:/var/lib/postgresql
+      - ./laboratorio/init:/docker-entrypoint-initdb.d:ro
+  laboratorio:
+    build: ./laboratorio
+    environment:
+      LAB_PASSWORD: ${LAB_PASSWORD:-lab_local_123}
+      RESULTS_DIR: /resultados
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - lab_results:/resultados
+    depends_on:
+      lab_a:
+        condition: service_healthy
+      lab_b:
+        condition: service_healthy
+      lab_c:
+        condition: service_healthy
+
+  # Perfil opcional: interfaz y backend originales, además del laboratorio.
+  backend:
+    profiles: [web]
+    build: ./backend/smt
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/transporte
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      GEO_DATASOURCE_URL: jdbc:postgresql://postgres_isam:5432/geodatos
+      GEO_DATASOURCE_USERNAME: smartbus
+      GEO_DATASOURCE_PASSWORD: clave_prueba_123
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      postgres_isam:
+        condition: service_healthy
+  frontend:
+    profiles: [web]
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+      - laboratorio
+
+volumes:
+  mariadb_data:
+  postgres_isam_data:
+  lab_a_data:
+  lab_b_data:
+  lab_c_data:
+  lab_results:

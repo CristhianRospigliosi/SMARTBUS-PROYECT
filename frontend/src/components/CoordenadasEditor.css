@@ -1,0 +1,177 @@
+.coord-editor {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #dbeafe;
+}
+
+.coord-editor-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.coord-editor-header h4 {
+  margin: 0;
+  color: #111827;
+}
+
+.coord-editor-header p {
+  margin: 0.2rem 0 0;
+  color: #6b7280;
+}
+
+.coord-message {
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.coord-add-box {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.coord-add-box h5 {
+  margin-bottom: 0.8rem;
+  color: #111827;
+}
+
+.coord-add-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+}
+
+.coord-add-grid label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.85rem;
+  gap: 0.35rem;
+}
+
+.coord-add-grid input,
+.coord-add-grid select,
+.coord-table input {
+  padding: 0.55rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+.coord-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+
+.coord-check input {
+  width: auto;
+}
+
+.coord-main-btn,
+.coord-refresh-btn {
+  margin-top: 0.8rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coord-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.coord-tabs button {
+  border: 1px solid #2563eb;
+  background: white;
+  color: #2563eb;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.coord-tabs button.active {
+  background: #2563eb;
+  color: white;
+}
+
+.coord-table-wrap {
+  overflow-x: auto;
+}
+
+.coord-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.coord-table th,
+.coord-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.coord-table th {
+  background: #f1f5f9;
+  color: #111827;
+}
+
+.p-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  background: white;
+  color: #6b7280;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.p-btn.active {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: white;
+}
+
+.coord-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.coord-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  font-weight: 700;
+  background: #2563eb;
+  color: white;
+}
+
+.coord-actions .save {
+  background: #16a34a;
+}
+
+.coord-actions .cancel {
+  background: #6b7280;
+}
+
+.coord-actions .delete {
+  background: #dc2626;
+}

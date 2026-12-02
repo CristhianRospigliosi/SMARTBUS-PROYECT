@@ -1,7 +1,0 @@
-Parche Geoapify para SMARTBUS-FINAL.
-1. Extrae el ZIP directamente en la raíz de SMARTBUS-FINAL. Conserva la estructura y reemplaza GooglePlaceInput.jsx, ListUsers.js y AboutUs.css. Guarda una copia si modificaste estos archivos. El parche NO reemplaza docker-compose.yml. Si ya existe docker-compose.override.yml, combina la sección frontend.environment en vez de sobrescribirlo.
-2. Abre o crea .env en la raíz (junto al docker-compose.yml). Añade REACT_APP_GEOAPIFY_API_KEY=tu_clave_real sin eliminar otras variables. Recupera tu clave en https://myprojects.geoapify.com/. El archivo .env.geoapify.example es solo una plantilla.
-3. En PowerShell, desde la raíz: docker compose --profile web up -d --build --no-deps frontend
-4. Abre http://localhost:3000/smartroad/ y pulsa Ctrl+F5. Escribe al menos tres caracteres en Inicio o Destino.
-5. Si la clave está restringida, autoriza el origen http://localhost:3000 en Geoapify. No compartas la clave en capturas ni subas .env a GitHub. Las claves usadas desde el navegador son visibles; configura restricciones apropiadas.
-El parche corrige solo autocompletado y su presentación. No incluye la API PHP que recomienda rutas de buses, ni modifica ISAM, MariaDB o el laboratorio. La prueba real requiere tu clave y conexión.
